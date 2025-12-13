@@ -1,0 +1,340 @@
+<!--
+  Portfolio template (single-file)
+  How to use:
+  1. Save this file as `index.html` in a folder.
+  2. Replace placeholder text, images, and links (search for TODO).
+  3. Add `resume.pdf` in the same folder or update the resume link.
+ 4. To preview: open index.html in your browser.
+ 5. To deploy on GitHub Pages: push to a repo and enable Pages from `main` branch (root).
+ 6. To deploy on Netlify: drag the folder to Netlify or connect the repo.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saniya Shaikh — Portfolio</title>
+  <meta name="description" content="Personal portfolio showcasing projects, skills and contact." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <style>
+    /* Reset + variables */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa6b2; --accent:#6ee7b7; --glass: rgba(255,255,255,0.03);
+      --radius:14px; --maxw:1100px;
+      font-synthesis: none;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071024 0%, #071827 60%); color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:24px 16px;
+      display:flex; justify-content:center;
+    }
+    .container{max-width:var(--maxw); width:100%;}
+
+    /* Header */
+    header{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:28px}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#4dd6c2); display:flex; align-items:center; justify-content:center; color:#052024; font-weight:700}
+    nav{display:flex; gap:12px; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px}
+    nav a:hover{color:white; background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#34c4a9); color:#042024; padding:10px 14px; border-radius:10px; font-weight:600; text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:center; margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:26px; border-radius:var(--radius); box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .name{font-size: clamp(22px, 4vw, 34px); margin:0 0 8px}
+    .role{color:var(--muted); margin:0 0 16px}
+    .bio{line-height:1.6; color:#cfe6e6}
+    .socials{display:flex; gap:10px; margin-top:14px}
+    .pill{display:inline-flex; gap:8px; align-items:center; padding:8px 10px; background:var(--glass); border-radius:999px; color:var(--muted); font-size:13px}
+
+    /* Skills */
+    .skills{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .skill{background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:10px; font-size:13px}
+
+    /* Projects */
+    section{margin-bottom:34px}
+    .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; overflow:hidden; transition:transform .28s ease, box-shadow .28s ease}
+    .project:hover{transform:translateY(-8px) scale(1.01); box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .proj-thumb{height:140px; border-radius:10px; background:linear-gradient(135deg,#0b3 0%, #045 100%); display:flex; align-items:center; justify-content:center; color:#052024; font-weight:700}
+    .proj-title{margin:12px 0 6px; font-weight:700}
+    .proj-desc{color:var(--muted); font-size:14px}
+    .techs{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .tech{font-size:12px; background:rgba(255,255,255,0.03); padding:6px 8px; border-radius:8px}
+    .proj-links{display:flex; gap:8px; margin-top:12px}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px; background:transparent; color:var(--muted); text-decoration:none}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 320px; gap:18px}
+    .contact-card{padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+    input, textarea{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit}
+    textarea{min-height:120px}
+    .send{margin-top:10px; display:inline-block}
+
+    /* Footer */
+    footer{color:var(--muted); font-size:13px; margin-top:28px; padding:18px; text-align:center}
+
+    /* Small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .mobile-nav{display:flex}
+    }
+
+    /* tiny animation */
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .float{animation:float 4s ease-in-out infinite}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <div style="font-weight:700">SANIYA SHAIKH</div>
+          <div style="font-size:13px;color:var(--muted)">Frontend Developer · Designer</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Hire Me</a>
+      </nav>
+
+      <div class="mobile-nav" style="display:none">
+        <button onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+      </div>
+
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-card">
+          <h1 class="name">Hi, I'm <span style="color:var(--accent)">Saniya Shaikh</span></h1>
+          <p class="role">Frontend Developer — building clean & responsive web apps</p>
+          <p class="bio">I design and build user interfaces focused on performance and delightful interactions. I love turning ideas into pixel-perfect products. Currently open to freelance and full-time roles.</p>
+
+          <div class="skills" style="margin-top:18px">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">PHP</div>
+            <div class="skill">React</div>
+            <div class="skill">Responsive Design</div>
+          </div>
+
+          <div class="socials">
+            <a class="pill" href="https://github.com/Sania-29-web" target="_blank">GitHub</a>
+            <a class="pill" href="https://www.linkedin.com/in/saniya-shaikh-548a1735b/" target="_blank">LinkedIn</a>
+            <a class="pill" href="mailto:saniashaikh54256@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="hero-card float">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <div>
+                <div style="font-size:13px;color:var(--muted)">Location</div>
+                <div style="font-weight:700">Mumbai, India</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:13px;color:var(--muted)">Availability</div>
+                <div style="font-weight:700;color:#a6ffd0">Open to work</div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px">
+              <div class="pill">Resume <span style="margin-left:8px;font-weight:600;color:var(--accent)"><a href="Saniya_Shaikh.pdf" style="color:inherit;text-decoration:none">Download</a></span></div>
+            </div>
+
+            <div style="margin-top:18px; font-size:13px; color:var(--muted)">Quick stats</div>
+            <div style="display:flex; gap:12px; margin-top:10px">
+              <div style="background:var(--glass); padding:10px; border-radius:10px; text-align:center">
+                <div style="font-weight:700">NULL</div>
+                <div style="font-size:12px;color:var(--muted)">Years exp</div>
+              </div>
+              <div style="background:var(--glass); padding:10px; border-radius:10px; text-align:center">
+                <div style="font-weight:700">5+</div>
+                <div style="font-size:12px;color:var(--muted)">Projects</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin:0 0 12px">Projects</h2>
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <article class="project">
+            <div class="proj-thumb">Project A</div>
+            <div class="proj-title">Project A — Portfolio Site</div>
+            <p class="proj-desc">A responsive portfolio built with HTML, CSS and JS. Includes smooth scroll, animations and a projects grid.</p>
+            <div class="techs">
+              <span class="tech">HTML</span>
+              <span class="tech">CSS</span>
+              <span class="tech">JavaScript</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn-ghost" href="https://sania-29-web.github.io/portfolio-site/" target="_blank">Live</a>
+              <a class="btn-ghost" href="https://github.com/Sania-29-web/portfolio-site/blob/main/index.html" target="_blank">Code</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project">
+            <div class="proj-thumb">Project B</div>
+            <div class="proj-title">Project B — Music Player</div>
+            <p class="proj-desc">A small music player where the user can able to preview</p>
+            <div class="techs">
+              <span class="tech">HTML</span>
+              <span class="tech">CSS</span>
+              <span class="tech">JavaScript</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn-ghost" href="https://sania-29-web.github.io/music-player/" target="_blank">Live</a>
+              <a class="btn-ghost" href="https://github.com/Sania-29-web/music-player/blob/main/index.html" target="_blank">Code</a>
+            </div>
+          </article>
+
+        <!-- Project 3 -->
+          <article class="project">
+            <div class="proj-thumb">Project C</div>
+            <div class="proj-title">Project C — Image Gallery</div>
+            <p class="proj-desc">A small image gallery with options like filter or category</p>
+            <div class="techs">
+              <span class="tech">HTML</span>
+              <span class="tech">CSS</span>
+              <span class="tech">JavaScript</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn-ghost" href="https://sania-29-web.github.io/Image-Gallery/" target="_blank">Live</a>
+              <a class="btn-ghost" href="https://github.com/Sania-29-web/Image-Gallery/blob/main/index.html" target="_blank">Code</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project">
+            <div class="proj-thumb">Project D</div>
+            <div class="proj-title">Project D — Lost & found website</div>
+            <p class="proj-desc">A lost & found website for campus where user can report lost item and claim if it is there in found items also able to report found items.</p>
+            <div class="techs">
+              <span class="tech">HTML</span>
+              <span class="tech">CSS</span>
+              <span class="tech">JavaScript</span>
+              <span class="tech">PHP</span>
+              <span class="tech">SQL</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn-ghost" href="https://github.com/Sania-29-web/lost-found" target="_blank">Code</a>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project">
+            <div class="proj-thumb">Project E</div>
+            <div class="proj-title">Project E — Age Calculator</div>
+            <p class="proj-desc">A user can enter there date of birth and get the exact age</p>
+            <div class="techs">
+              <span class="tech">HTML</span>
+              <span class="tech">CSS</span>
+              <span class="tech">JavaScript</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn-ghost" href="https://sania-29-web.github.io/age_calc/" target="_blank">Live</a>
+              <a class="btn-ghost" href="https://github.com/Sania-29-web/age_calc" target="_blank">Code</a>
+            </div>
+          </article>
+
+          <!-- Add more projects -->
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 style="margin:0 0 12px">Skills & Tools</h2>
+        <div class="hero-card">
+          <div style="display:flex; gap:12px; flex-wrap:wrap">
+            <div class="skill">HTML5</div>
+            <div class="skill">CSS3</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">PHP</div>
+            <div class="skill">React</div>
+            <div class="skill">GitHub</div>
+            <div class="skill">Figma</div>
+            <div class="skill">MySql</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 style="margin:0 0 12px">Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p style="margin:0 0 8px">Want to work together? Send a message — I usually reply within a day.</p>
+            <form onsubmit="contactSend(event)">
+              <label for="name">Name</label>
+              <input id="name" name="name" required />
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+
+              <button class="cta send" type="submit">Send message</button>
+            </form>
+          </div>
+
+          <aside class="contact-card">
+            <div style="font-weight:700">Other ways to reach me</div>
+            <div style="margin-top:10px;color:var(--muted)">
+              Email: <a href="mailto:saniashaikh54256@gmail.com">saniashaikh54256@gmail.com</a><br>
+              LinkedIn: <a href="https://www.linkedin.com/in/saniya-shaikh-548a1735b/">Saniya Shaikh</a><br>
+              GitHub: <a href="https://github.com/Sania-29-web" target="_blank">Sania-29-web</a>
+            </div>
+
+            <div style="margin-top:16px">
+              <div style="font-weight:700; font-size:13px; color:var(--muted)">Location</div>
+              <div>India</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Saniya_Shaikh — Built with ❤️ • </div>
+    </footer>
+  </div>
+
+  <script>
+    // Small behaviors
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function contactSend(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      // graceful mailto fallback — replace with real backend when available
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = `mailto:saniashaikh54256@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
